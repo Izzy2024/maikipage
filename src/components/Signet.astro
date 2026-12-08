@@ -1,0 +1,10 @@
+---
+interface Props { class?: string; plus?: string }
+const { class: cls = '', plus = 'var(--terracotta)' } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 68 46" fill="none" aria-hidden="true" focusable="false">
+  <path d="M3 43V3l18 40V3" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M29 43L38 3l9 40" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M33 28h10" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M58 15v12M52 21h12" stroke={plus} stroke-width="3.4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Página no encontrada">
+  <section class="nf">
+    <div class="wrap">
+      <div class="sec-head" style="border-color:rgba(240,234,224,.18)">
+        <span class="label dk"><span class="dot"></span> Error 404</span>
+        <span class="label dk">Normal Architect</span>
+      </div>
+      <h1 class="display lines">
+        <span class="ln"><span>Esta página</span></span>
+        <span class="ln"><span>no existe.</span></span>
+      </h1>
+      <p class="body-l" style="color:rgba(240,234,224,.6);max-width:34ch;margin-top:1.4rem">
+        O nunca se construyó. En cualquier caso, volvamos a algo que sí está en pie.
+      </p>
+      <a href="/" class="btn btn--inv mt-4">Volver al inicio <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf{background:var(--carbon);color:var(--sand);min-height:88svh;display:flex;align-items:center;padding-block:clamp(80px,12vw,160px)}
+  .nf .display{max-width:14ch;margin-top:clamp(1.4rem,3vw,2.6rem)}
+</style>

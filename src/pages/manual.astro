@@ -1,0 +1,290 @@
+---
+import Base from '../layouts/Base.astro';
+import Marquee from '../components/Marquee.astro';
+
+const chapters = [
+  {
+    n: '01',
+    title: 'Reporte de daños',
+    lead: 'Registro fotográfico, medición de grietas y clasificación',
+    items: [
+      'Protocolo fotográfico F1 / F2 / F3 con escala y rotulación',
+      'Medición de ancho, longitud, orientación y profundidad de grieta',
+      'Clasificación del daño: leve, moderado o severo',
+      'Ficha FRD firmada por el profesional responsable',
+    ],
+  },
+  {
+    n: '02',
+    title: 'Solución propuesta',
+    lead: 'Elemento a construir, dimensiones y verificación del soporte',
+    items: [
+      'Elemento, dimensiones, resistencia y refuerzo',
+      'Verificación del soporte antes de cualquier anclaje',
+      'f\'c estimado y refuerzo existente detectado',
+      'Ficha FSP firmada y memoria de cálculo',
+    ],
+  },
+  {
+    n: '03',
+    title: 'Fichas gráficas',
+    lead: 'Dimensiones acotadas con tabla de valores',
+    items: [
+      'Planta y elevación con ejes y niveles',
+      'Tabla de valores llena, sin «ver plano»',
+      'Escala declarada y cota de referencia',
+    ],
+  },
+  {
+    n: '04',
+    title: 'Conexiones',
+    lead: 'Anclajes, pernos, empotramientos, placas y soldadura',
+    items: [
+      'Detalle de la conexión a escala, con producto y cotas',
+      'Tipo de anclaje y capacidad declarada',
+      'WPS cuando hay soldadura estructural',
+    ],
+  },
+  {
+    n: '05',
+    title: 'Materiales',
+    lead: 'Concreto, acero, morteros, epóxicos y fichas técnicas',
+    items: [
+      'Norma y grado de cada acero (ASTM A615 / A706 / A992)',
+      'Clasificación ASTM C881 para epóxico de inyección',
+      'Ficha técnica y hoja de seguridad de cada producto',
+      'No se aceptan equivalencias sin comparativa aprobada',
+    ],
+  },
+];
+
+const normas = [
+  ['REP-2021', 'Diseño estructural en Panamá', 'Resolución JTIA-020-2022 · vigente desde 30-abr-2023'],
+  ['ACI 562-21', 'Evaluación, reparación y rehabilitación de concreto existente', 'Criterio para evaluar el soporte y diseñar la reparación'],
+  ['ACI 224R-01', 'Control de fisuración en estructuras de concreto', 'Tabla 4.1 · umbral de referencia por exposición'],
+  ['BRE DG 251', 'Assessment of damage in low-rise buildings', 'Categorías 0–5 para muros y mampostería'],
+];
+---
+<Base
+  title="Manual de Solicitud de Información · MSI-RRA-01"
+  description="Manual técnico MSI-RRA-01: qué información debe entregarse para la reparación, remodelación o adaptación de elementos estructurales existentes en Panamá."
+  current="manual"
+  headerTone="light"
+>
+  <article class="manual">
+    <header class="mhead">
+      <div class="wrap">
+        <div class="mhead__top">
+          <a href="/" class="label up link-line">← Normal Architect</a>
+          <span class="label">MSI-RRA-01 · Rev. 0 · Noviembre 2026</span>
+        </div>
+
+        <div class="mhead__grid grid">
+          <div class="c1-8">
+            <span class="label mhead__kick">Manual técnico</span>
+            <h1 class="display lines">
+              <span class="ln"><span>Manual de</span></span>
+              <span class="ln"><span>Solicitud de</span></span>
+              <span class="ln"><span><em>Información.</em></span></span>
+            </h1>
+          </div>
+          <div class="c9-13 mhead__meta" data-rise>
+            <p class="body">
+              Proyectos de reparación, remodelación o adaptación de elementos
+              estructurales ya construidos.
+            </p>
+            <p class="body mt-3" style="color:var(--stone)">
+              Este manual define qué información debe entregar quien solicita o
+              propone la intervención, para que la revisión técnica pueda hacerse
+              sin visitas repetidas ni supuestos.
+            </p>
+            <div class="mhead__dl">
+              <span class="label">Documento de referencia</span>
+              <p class="body-s tone-2" style="margin-top:.4rem">
+                No sustituye el criterio ni la firma del profesional idóneo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="mstrip">
+      <div class="wrap mstrip__in">
+        <div class="mstrip__seq" data-stagger>
+          {['Reporte de daño', 'Solución', 'Conexiones', 'Materiales'].map((t, i) => (
+            <div class="mseq" data-rise>
+              <span class="label">{String(i + 1).padStart(2, '0')}</span>
+              <span class="mseq__t">{t}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <Marquee />
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="label"><span class="dot"></span> Contenido</span>
+          <span class="label">Cinco entregables</span>
+        </div>
+
+        <div class="chapters mt-6">
+          {chapters.map((c) => (
+            <article class="chap" data-rise>
+              <div class="chap__l">
+                <span class="label chap__n">{c.n}</span>
+                <h2 class="h-m">{c.title}</h2>
+                <p class="body-s tone-2 chap__lead">{c.lead}</p>
+              </div>
+              <ul class="chap__list">
+                {c.items.map((i) => <li class="body-s"><span class="chap__b"></span>{i}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-sand">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="label"><span class="dot"></span> Marco normativo</span>
+          <span class="label">Referencia</span>
+        </div>
+        <div class="ntable mt-6">
+          {normas.map(([code, title, use]) => (
+            <div class="nrow" data-rise>
+              <span class="mono nrow__code">{code}</span>
+              <span class="nrow__t">{title}</span>
+              <span class="body-s nrow__u">{use}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="note mt-6" data-rise>
+          <span class="label">Aclaración</span>
+          <p class="body">
+            El REP no define un sistema propio de clasificación de grietas por ancho.
+            Este manual adopta la Tabla 4.1 de ACI 224R (concreto) y las categorías de
+            BRE Digest 251 (muros). Si la entidad contratante tiene un formato propio de
+            inspección, ese formato prevalece.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="anexos">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="label"><span class="dot"></span> Anexos</span>
+          <span class="label">Fichas obligatorias</span>
+        </div>
+
+        <div class="grid mt-6" style="row-gap:2rem">
+          <div class="c1-6">
+            <div class="ficha" data-rise>
+              <header class="ficha__h">
+                <span class="label">Ficha FRD</span>
+                <span class="mono">Reporte de daño</span>
+              </header>
+              <div class="rule-t"></div>
+              <ul class="ficha__rows">
+                {['Elemento y material', 'Dimensiones medidas', 'Grieta: w, L, θ', 'Patrón probable', 'Fotos F1 / F2 / F3', 'Clasificación §1.4', 'Elaboró y firma'].map((r) => (
+                  <li><span class="body-s">{r}</span><span class="ficha__dots"></span></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div class="c7-13">
+            <div class="ficha" data-rise>
+              <header class="ficha__h">
+                <span class="label">Ficha FSP</span>
+                <span class="mono">Solución propuesta</span>
+              </header>
+              <div class="rule-t"></div>
+              <ul class="ficha__rows">
+                {['Tipo de intervención', 'Elemento a construir', 'f\'c / fy y refuerzo', 'Conexión §4', 'Verificación del soporte', 'Planos y memoria de cálculo', 'Responsable · idoneidad JTIA'].map((r) => (
+                  <li><span class="body-s">{r}</span><span class="ficha__dots"></span></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-ink mclose" id="descargar">
+      <div class="wrap">
+        <div class="grid" style="align-items:end">
+          <div class="c1-7">
+            <h2 class="h-xl lines">
+              <span class="ln"><span>Una solicitud</span></span>
+              <span class="ln"><span>completa ahorra</span></span>
+              <span class="ln"><span><em>tres visitas.</em></span></span>
+            </h2>
+          </div>
+          <div class="c9-13 mclose__cta" data-rise>
+            <p class="body" style="color:rgba(240,234,224,.65)">
+              Descarga el manual completo y las fichas FRD / FSP en un solo PDF.
+            </p>
+            <a href="/manual.pdf" class="btn btn--inv mt-3" download>Descargar PDF · 1.2 MB <span aria-hidden="true">↓</span></a>
+            <a href="/#contacto" class="label dk link-line" style="display:inline-block;margin-top:1rem">Consultar con el estudio →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .manual{padding-top:0}
+
+  .mhead{padding-top:calc(var(--hdr) + clamp(28px,4vw,56px));padding-bottom:clamp(36px,4.4vw,64px)}
+  .mhead__top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-bottom:clamp(28px,4vw,64px)}
+  .mhead__kick{display:block;margin-bottom:.9rem;color:var(--terracotta)}
+  .mhead h1 em{font-style:italic;color:var(--terracotta)}
+  .mhead__meta{padding-top:.6rem}
+  .mhead__dl{margin-top:1.8rem;padding-top:1rem;border-top:1px solid var(--rule)}
+
+  .mstrip{border-block:1px solid var(--rule)}
+  .mstrip__in{padding-block:1.1rem}
+  .mstrip__seq{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .mseq{display:flex;align-items:baseline;gap:.6rem}
+  .mseq__t{font-family:var(--serif);font-size:clamp(17px,1.6vw,23px);letter-spacing:-.01em}
+
+  .chapters{border-top:1px solid var(--rule)}
+  .chap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(1.4rem,4vw,5rem);padding-block:clamp(1.6rem,2.6vw,2.6rem);border-bottom:1px solid var(--rule)}
+  .chap__n{color:var(--terracotta);display:block;margin-bottom:.6rem}
+  .chap__lead{margin-top:.5rem;max-width:30ch}
+  .chap__list{display:flex;flex-direction:column;gap:.8rem;padding-top:.4rem}
+  .chap__list li{display:flex;gap:.8rem;align-items:flex-start;color:var(--carbon)}
+  .chap__b{width:14px;height:1px;background:var(--terracotta);flex-shrink:0;margin-top:.65em}
+
+  .ntable{border-top:1px solid var(--rule-mid)}
+  .nrow{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1fr);gap:1.2rem;padding-block:1.1rem;border-bottom:1px solid var(--rule);align-items:baseline}
+  .nrow__code{color:var(--terracotta);font-size:11px;letter-spacing:.06em}
+  .nrow__u{color:var(--stone)}
+
+  .note{display:grid;grid-template-columns:130px minmax(0,1fr);gap:1.2rem;padding-top:1.4rem;border-top:1px solid var(--rule-mid)}
+  .note p{max-width:66ch;color:var(--carbon)}
+
+  .ficha{background:var(--paper);padding:clamp(1.2rem,2vw,1.8rem);box-shadow:0 1px 0 rgba(29,26,22,.05),0 20px 50px -34px rgba(29,26,22,.4)}
+  .ficha__h{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:.9rem}
+  .ficha__rows{display:flex;flex-direction:column;gap:.7rem;padding-top:1rem}
+  .ficha__rows li{display:flex;align-items:baseline;gap:.6rem}
+  .ficha__dots{flex:1;height:1px;background:var(--rule);transform:translateY(-.15rem)}
+
+  .mclose{padding-block:clamp(56px,7vw,110px)}
+  .mclose h2 em{font-style:italic;color:var(--terracotta)}
+  .mclose__cta{display:flex;flex-direction:column;align-items:flex-start}
+
+  @media (max-width:900px){
+    .mstrip__seq{grid-template-columns:1fr 1fr;gap:.8rem}
+    .chap{grid-template-columns:1fr;gap:1rem}
+    .nrow{grid-template-columns:1fr;gap:.4rem;padding-block:1rem}
+    .note{grid-template-columns:1fr;gap:.5rem}
+  }
+</style>

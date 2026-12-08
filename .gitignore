@@ -1,0 +1,12 @@
+# dependencias y salida
+node_modules/
+dist/
+.astro/
+
+# originales del entorno de trabajo
+.DS_Store
+*.log
+.shots/
+
+# espacio de trabajo local de la app
+.alma-snapshots/

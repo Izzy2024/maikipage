@@ -1,0 +1,200 @@
+---
+import Picture from '../Picture.astro';
+---
+<section class="contact" id="contacto">
+  <div class="contact__bg" aria-hidden="true" data-parallax="0.05" data-zoom>
+    <Picture name="contact" alt="" sizes="100vw" widths={[640,960,1400]} />
+  </div>
+  <div class="contact__shade" aria-hidden="true"></div>
+
+  <div class="wrap contact__in">
+    <div class="sec-head contact__head">
+      <span class="label dk"><span class="dot"></span> 11 / 11 · Contacto</span>
+      <span class="label dk">Respuesta en 2 días hábiles</span>
+    </div>
+
+    <div class="grid contact__body">
+      <div class="c1-6 contact__left">
+        <h2 class="display lines">
+          <span class="ln"><span>Hablemos de</span></span>
+          <span class="ln"><span>lo que va a</span></span>
+          <span class="ln"><span><em>sostener.</em></span></span>
+        </h2>
+        <p class="body-l contact__sub" data-rise>
+          Dinos dónde quieres construir o qué necesitas evaluar.
+          Te decimos qué se puede hacer, cuánto cuesta y en cuánto tiempo.
+        </p>
+
+        <dl class="contact__meta" data-rise>
+          <div><dt class="label dk">Escríbenos</dt><dd><a href="mailto:estudio@normalarchitect.com" class="link-line">estudio@normalarchitect.com</a></dd></div>
+          <div><dt class="label dk">Llama</dt><dd><a href="tel:+50760000000" class="link-line">+507 6000-0000</a></dd></div>
+          <div><dt class="label dk">Estudio</dt><dd>Ciudad de Panamá, República de Panamá</dd></div>
+          <div><dt class="label dk">Horario</dt><dd>Lun — Vie · 08:00 — 17:00</dd></div>
+        </dl>
+      </div>
+
+      <div class="c7-13 contact__right">
+        <form class="cform" data-form novalidate>
+          <div class="cform__head">
+            <span class="label dk">Solicitud de proyecto</span>
+            <span class="label dk" data-step-count>01 / 03</span>
+          </div>
+          <div class="cform__bar"><span data-step-bar></span></div>
+
+          <div class="cform__steps">
+            <fieldset class="cstep is-on" data-step>
+              <legend class="cstep__legend">01 · ¿Qué necesitas?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="tipo" value="Diseño residencial" checked /><span>Diseño residencial</span></label>
+                <label class="chip"><input type="radio" name="tipo" value="Auditoría estructural" /><span>Auditoría estructural</span></label>
+                <label class="chip"><input type="radio" name="tipo" value="Permisos y obra" /><span>Permisos y obra</span></label>
+              </div>
+              <label class="field">
+                <span class="label dk">Ubicación del proyecto</span>
+                <input type="text" name="ubicacion" placeholder="Corregimiento, ciudad" required autocomplete="address-level2" />
+              </label>
+            </fieldset>
+
+            <fieldset class="cstep" data-step>
+              <legend class="cstep__legend">02 · Cuéntanos</legend>
+              <label class="field">
+                <span class="label dk">¿Qué tienes en mente?</span>
+                <textarea name="mensaje" rows="4" placeholder="Terreno, casa existente, área aproximada, plazos…" required></textarea>
+              </label>
+              <label class="field">
+                <span class="label dk">Rango de inversión</span>
+                <select name="presupuesto">
+                  <option>Por definir</option>
+                  <option>USD 50k — 150k</option>
+                  <option>USD 150k — 350k</option>
+                  <option>USD 350k — 800k</option>
+                  <option>Más de USD 800k</option>
+                </select>
+              </label>
+            </fieldset>
+
+            <fieldset class="cstep" data-step>
+              <legend class="cstep__legend">03 · ¿Quién escribe?</legend>
+              <div class="field-2">
+                <label class="field">
+                  <span class="label dk">Nombre</span>
+                  <input type="text" name="nombre" placeholder="Nombre y apellido" required autocomplete="name" />
+                </label>
+                <label class="field">
+                  <span class="label dk">Teléfono</span>
+                  <input type="tel" name="telefono" placeholder="+507" autocomplete="tel" />
+                </label>
+              </div>
+              <label class="field">
+                <span class="label dk">Correo</span>
+                <input type="email" name="email" placeholder="nombre@correo.com" required autocomplete="email" />
+              </label>
+              <p class="label dk cform__note">Sin llamadas a menos que las pidas.</p>
+            </fieldset>
+          </div>
+
+          <div class="cform__nav">
+            <button type="button" class="label dk cform__prev" data-prev>← Atrás</button>
+            <div class="cform__actions">
+              <button type="button" class="btn btn--inv" data-next>Continuar <span aria-hidden="true">→</span></button>
+              <button type="submit" class="btn btn--inv cform__send">Enviar solicitud <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <div class="csent" data-sent>
+            <span class="label dk">Solicitud recibida</span>
+            <p class="csent__t serif">Gracias. Te escribimos en dos días hábiles.</p>
+            <p class="body-s csent__p">Si necesitas una respuesta antes, escribe a <a href="mailto:estudio@normalarchitect.com" class="link-line">estudio@normalarchitect.com</a>.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact{position:relative;overflow:hidden;background:var(--carbon);color:var(--sand);padding-block:clamp(52px,6vw,96px) clamp(64px,7vw,120px)}
+  .contact__bg{position:absolute;inset:-8% 0;z-index:0}
+  .contact__bg :global(picture){display:block;width:100%;height:100%}
+  .contact__bg :global(img){width:100%;height:100%;object-fit:cover;object-position:center}
+  .contact__shade{
+    position:absolute;inset:0;z-index:1;
+    background:
+      linear-gradient(to bottom,rgba(17,15,13,.94),rgba(17,15,13,.72) 40%,rgba(17,15,13,.88)),
+      linear-gradient(to right,rgba(17,15,13,.6),rgba(17,15,13,.1));
+  }
+  .contact__in{position:relative;z-index:2}
+  .contact__head{border-color:rgba(240,234,224,.18)}
+  .contact__body{margin-top:clamp(1.8rem,3.4vw,3.4rem);align-items:start}
+  .contact h2 em{font-style:italic;color:var(--terracotta)}
+  .contact__sub{color:rgba(240,234,224,.72);max-width:38ch;margin-top:1.2rem}
+  .contact__meta{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 2rem;margin-top:clamp(2rem,3vw,3rem);border-top:1px solid rgba(240,234,224,.14);padding-top:1.4rem}
+  .contact__meta div{display:flex;flex-direction:column;gap:.25rem}
+  .contact__meta dd{font-size:14px;color:rgba(240,234,224,.9)}
+  .contact__meta a:hover{color:var(--terracotta)}
+
+  .cform{
+    position:relative;padding:clamp(1.3rem,2.2vw,2rem);
+    background:rgba(24,21,18,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(240,234,224,.14);border-radius:2px;
+    min-height:420px;display:flex;flex-direction:column;
+  }
+  .cform__head{display:flex;justify-content:space-between;align-items:baseline}
+  .cform__bar{height:1px;background:rgba(240,234,224,.16);margin-top:.8rem;position:relative;overflow:hidden}
+  .cform__bar span{position:absolute;inset:0;background:var(--terracotta);transform-origin:left;transform:scaleX(.333);transition:transform .7s var(--ease)}
+
+  .cform__steps{flex:1;margin-top:1.6rem;position:relative}
+  .cstep{border:0;padding:0;margin:0;display:none;flex-direction:column;gap:1.4rem}
+  .cstep.is-on{display:flex;animation:stepIn .55s var(--ease) both}
+  @keyframes stepIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .cstep__legend{font-family:var(--serif);font-size:clamp(22px,2vw,30px);line-height:1.1;letter-spacing:-.015em;padding:0;margin-bottom:.2rem}
+
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .chip{position:relative;display:inline-flex}
+  .chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .chip span{
+    font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    padding:.55rem .8rem;border:1px solid rgba(240,234,224,.22);border-radius:2px;
+    color:rgba(240,234,224,.66);transition:all .35s var(--ease);
+  }
+  .chip input:checked+span{background:var(--terracotta);border-color:var(--terracotta);color:var(--carbon)}
+  .chip input:focus-visible+span{outline:1.5px solid var(--terracotta);outline-offset:3px}
+
+  .field{display:flex;flex-direction:column;gap:.5rem}
+  .field input,.field textarea,.field select{
+    width:100%;background:transparent;border:0;border-bottom:1px solid rgba(240,234,224,.24);
+    padding:.6rem 0;font-size:15px;font-weight:300;color:var(--sand);
+    transition:border-color .4s;border-radius:0;appearance:none;
+  }
+  .field textarea{resize:vertical;min-height:96px;line-height:1.5}
+  .field select{color:rgba(240,234,224,.9)}
+  .field select option{background:var(--carbon);color:var(--sand)}
+  .field input::placeholder,.field textarea::placeholder{color:rgba(240,234,224,.34)}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-bottom-color:var(--terracotta)}
+  .field input.is-err,.field textarea.is-err{border-bottom-color:#d9705f}
+  .field-2{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+
+  .cform__nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.8rem;padding-top:1.2rem;border-top:1px solid rgba(240,234,224,.12)}
+  .cform__prev{opacity:.55;transition:opacity .3s}
+  .cform__prev:hover{opacity:1}
+  .cform__send{display:none}
+  .cform.is-last .cform__send{display:inline-flex}
+  .cform.is-last [data-next]{display:none}
+  .cform__note{margin-top:-.4rem}
+
+  .csent{
+    position:absolute;inset:0;z-index:3;display:none;flex-direction:column;justify-content:center;gap:.8rem;
+    padding:clamp(1.3rem,2.2vw,2rem);background:rgba(24,21,18,.96);
+  }
+  .csent.is-on{display:flex;animation:stepIn .6s var(--ease) both}
+  .csent__t{font-size:clamp(24px,2.4vw,34px);line-height:1.1;color:var(--sand)}
+  .csent__p{color:rgba(240,234,224,.6)}
+  .cform.is-sent .cform__steps,.cform.is-sent .cform__nav,.cform.is-sent .cform__bar{opacity:0;pointer-events:none}
+
+  @media (max-width:900px){
+    .contact__meta{grid-template-columns:1fr}
+    .contact__right{margin-top:2.4rem}
+    .field-2{grid-template-columns:1fr}
+    .cform{min-height:0}
+  }
+</style>

@@ -1,0 +1,164 @@
+---
+import Picture from '../Picture.astro';
+---
+<section class="statement" id="declaracion" data-st>
+  <!-- tall track; the frame inside sticks while the pill opens into the whole screen -->
+  <div class="st-pin" data-st-pin>
+    <div class="st-frame">
+      <div class="wrap st-in">
+        <div class="sec-head">
+          <span class="label"><span class="dot"></span> 01 / 11 · Declaración</span>
+          <span class="label">Simple &amp; Human</span>
+        </div>
+
+        <h2 class="h-xl st-h">
+          <span class="st-l">No diseñamos <span class="st-pill" aria-hidden="true"><Picture name="statement-a" alt="" sizes="160px" widths={[640]} /></span> íconos.</span>
+          <span class="st-l">Diseñamos edificios <span class="st-slot" data-st-slot aria-hidden="true"></span> que funcionan.</span>
+        </h2>
+
+        <div class="st-foot" data-st-fade>
+          <div class="st-foot__l">
+            <span class="label up">Principio fundacional</span>
+            <span class="label">Simple · Humano · Verificable</span>
+          </div>
+          <p class="body-l st-foot__p">
+            La mejor arquitectura desaparece dentro de la vida diaria. Edificios que
+            trabajan. Espacios que se sienten correctos. Estructuras que siguen en pie,
+            en silencio, durante décadas.
+          </p>
+          <span class="label st-foot__r">Declaración.txt</span>
+        </div>
+      </div>
+
+      <!-- the layer covers the frame; JS clips it to the slot above, then opens it -->
+      <div class="st-layer" data-st-layer>
+        <div class="st-media" data-st-media>
+          <Picture
+            name="project-ancon"
+            alt="Casa en ladera en Cerro Ancón: volúmenes de concreto entre el bosque, con la ciudad en la neblina al fondo"
+            sizes="100vw"
+            widths={[960, 1400]}
+          />
+        </div>
+        <div class="st-shade" data-st-shade aria-hidden="true"></div>
+        <div class="wrap st-over" data-st-over>
+          <p class="h-xl st-over__q">«Simple &amp; Human» no es un estilo. <em>Es un estándar.</em></p>
+          <div class="st-over__meta">
+            <span class="label dk">Cerro Ancón · casa en ladera</span>
+            <span class="label dk">Rigor estructural en cada proyecto</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap st-after">
+    <p class="body-l st-after__p" data-rise>
+      Traemos rigor estructural a cada proyecto: diseño residencial, auditorías
+      técnicas y supervisión de obra.
+    </p>
+
+    <div class="pillars mt-6" data-stagger>
+      <article class="pillar" data-rise>
+        <span class="label pillar__n">01</span>
+        <h3 class="h-s">Simplicidad</h3>
+        <p class="body tone-2">Cada línea, material y decisión sirve a un propósito. Retiramos lo que no hace falta.</p>
+      </article>
+      <article class="pillar" data-rise>
+        <span class="label pillar__n">02</span>
+        <h3 class="h-s">Humanidad</h3>
+        <p class="body tone-2">La arquitectura es para personas. Diseñamos alrededor del confort, el comportamiento y la vida real.</p>
+      </article>
+      <article class="pillar" data-rise>
+        <span class="label pillar__n">03</span>
+        <h3 class="h-s">Confianza</h3>
+        <p class="body tone-2">Entregamos lo que prometemos. Proceso transparente, resultados que duran.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---- pinned frame ---- */
+  .st-pin{position:relative;height:300vh;height:300svh}
+  .st-frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+  .st-in{
+    height:100%;display:flex;flex-direction:column;
+    padding-top:calc(var(--hdr) + .9rem);padding-bottom:clamp(20px,3vw,40px);
+  }
+
+  /* the sentence: two fixed lines so the slot always lands mid-phrase */
+  .st-h{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+  .st-l{display:block;white-space:nowrap}
+  @media (max-width:760px){.st-l{white-space:normal}}
+
+  /* photographs tucked into the line */
+  .st-pill,.st-slot{
+    display:inline-block;width:2em;height:.8em;border-radius:999px;
+    vertical-align:-.04em;margin-inline:.06em;overflow:hidden;
+  }
+  .st-pill{background:var(--sand)}
+  .st-pill :global(img){object-fit:cover}
+
+  .st-foot{
+    display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);
+    align-items:start;border-top:1px solid var(--rule);padding-top:1.2rem;
+  }
+  .st-foot__l{grid-column:1/5;display:flex;flex-direction:column;gap:.35rem}
+  .st-foot__p{grid-column:5/10;max-width:46ch}
+  .st-foot__r{grid-column:11/-1;text-align:right}
+  @media (max-width:900px){
+    .st-foot{grid-template-columns:1fr;row-gap:.8rem}
+    .st-foot__l,.st-foot__p{grid-column:1/-1}
+    .st-foot__r{display:none}
+  }
+
+  /* ---- the layer the pill opens into ---- */
+  .st-layer{
+    position:absolute;inset:clamp(8px,1vw,16px);z-index:3;overflow:hidden;
+    background:var(--carbon);color:var(--sand);
+  }
+  .st-media{position:absolute;inset:0;will-change:transform}
+  .st-media :global(img){object-fit:cover}
+  .st-shade{
+    position:absolute;inset:0;opacity:0;pointer-events:none;
+    background:linear-gradient(to top,rgba(20,17,14,.82) 0%,rgba(20,17,14,.28) 55%,rgba(20,17,14,.12) 100%);
+  }
+  .st-over{
+    position:absolute;left:0;right:0;bottom:0;opacity:0;
+    display:flex;flex-direction:column;gap:clamp(1rem,2vw,1.8rem);
+    padding-bottom:clamp(22px,3.4vw,52px);
+  }
+  .st-over__q{max-width:17ch}
+  .st-over__q em{color:var(--terracotta)}
+  .st-over__meta{
+    display:flex;justify-content:space-between;gap:.6rem 1.4rem;flex-wrap:wrap;
+    border-top:1px solid var(--rule-inv);padding-top:1rem;
+  }
+
+  /* entrance: the sentence comes into focus, the pill with it */
+  :global(.js) .st-h,:global(.js) .st-layer{transition:opacity 1.1s var(--ease),filter 1.1s var(--ease)}
+  :global(.js) .statement:not(.is-in) .st-h{opacity:0;filter:blur(12px)}
+  :global(.js) .statement:not(.is-in) .st-layer{opacity:0}
+
+  /* ---- after the pin ---- */
+  .st-after{padding-block:clamp(64px,7.6vw,132px)}
+  .st-after__p{max-width:40ch;color:var(--stone)}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.4rem,2.6vw,3.4rem);border-top:1px solid var(--rule);padding-top:2rem}
+  .pillar{display:flex;flex-direction:column;gap:.7rem;position:relative}
+  .pillar__n{color:var(--terracotta)}
+  .pillar h3{margin-bottom:.2rem}
+  @media (max-width:900px){
+    .pillars{grid-template-columns:1fr;gap:1.8rem}
+  }
+
+  /* no motion: no pin, the photo is simply a plate under the sentence */
+  @media (prefers-reduced-motion:reduce){
+    .st-pin{height:auto}
+    .st-frame{position:relative;height:auto;overflow:visible}
+    .st-in{height:auto;min-height:80svh}
+    .st-slot{display:none}
+    .st-layer{position:relative;inset:auto;margin-inline:var(--pad);min-height:80svh}
+    .st-shade,.st-over{opacity:1}
+  }
+</style>

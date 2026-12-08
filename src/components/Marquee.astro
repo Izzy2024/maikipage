@@ -1,0 +1,16 @@
+---
+const items = [
+  'Simple & Human Architecture',
+  'Diseño estructural',
+  'Permisos MIVIOT',
+  'Auditorías REP-2021',
+  'Supervisión de obra',
+  'Ciudad de Panamá',
+];
+const row = [...items, ...items];
+---
+<div class="mrw" aria-hidden="true">
+  <div class="mrw__t">
+    {row.map((t) => <span>{t} <b>✳</b></span>)}
+  </div>
+</div>

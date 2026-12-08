@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import Picture from '../../components/Picture.astro';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+const idx = projects.findIndex((p) => p.slug === project.slug);
+const next = projects[(idx + 1) % projects.length];
+const prev = projects[(idx - 1 + projects.length) % projects.length];
+const gallery = ['statement-b', 'interior-hero'];
+---
+<Base
+  title={`${project.name} · ${project.type}`}
+  description={project.intro}
+  current="obra"
+  image={`/img/${project.img}-1400.jpg`}
+>
+  <article class="proj">
+    <header class="phero">
+      <div class="phero__media" data-noreveal>
+        <Picture name={project.img} alt={`${project.name} — ${project.note}`} priority sizes="100vw" widths={[640, 960, 1400]} objectPos="center 55%" />
+      </div>
+      <div class="phero__shade" aria-hidden="true"></div>
+      <div class="wrap phero__in">
+        <div class="phero__top">
+          <a href="/#obra" class="label dk link-line">← Obra</a>
+          <span class="label dk">{project.n} / 03 · {project.year}</span>
+        </div>
+        <div class="phero__bot">
+          <h1 class="display lines">
+            <span class="ln"><span>{project.name}</span></span>
+          </h1>
+          <p class="label dk phero__sub">{project.type} · {project.location}</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="grid" style="row-gap:2rem">
+          <div class="c1-7">
+            <p class="h-m serif p-intro" data-rise>{project.intro}</p>
+          </div>
+          <dl class="c9-13 pfacts" data-rise>
+            {project.facts.map(([k, v]) => (
+              <div><dt class="label">{k}</dt><dd class="body-s">{v}</dd></div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="grid mt-7" style="row-gap:2rem;align-items:start">
+          <div class="c1-5 pbody" data-rise>
+            {project.body.map((p) => <p class="body-l">{p}</p>)}
+          </div>
+          <figure class="c6-13 pfig media media--r45">
+            <Picture name="statement-b" alt="Interior del proyecto" sizes="(max-width:900px) 100vw, 58vw" widths={[640, 960, 1400]} />
+            <figcaption class="media__cap">Interior · luz de la tarde</figcaption>
+          </figure>
+        </div>
+
+        <figure class="pwide mt-7" data-img-reveal>
+          <Picture name="interior-hero" alt="Espacio principal abierto al jardín" sizes="100vw" widths={[640, 960, 1400]} />
+        </figure>
+
+        <div class="pmeta mt-6">
+          <span class="label">{project.status}</span>
+          <span class="label">{project.area} · {project.year}</span>
+          <a href="/manual" class="label up link-line">Documentación técnica →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-tight sec-sand">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="label"><span class="dot"></span> Siguiente</span>
+          <span class="label">Obra</span>
+        </div>
+        <div class="pnav mt-4">
+          <a href={`/proyectos/${prev.slug}`} class="pnav__a" data-cursor="Anterior">
+            <span class="label">← Anterior</span>
+            <span class="h-m serif">{prev.name}</span>
+          </a>
+          <a href={`/proyectos/${next.slug}`} class="pnav__a pnav__a--r" data-cursor="Siguiente">
+            <span class="label">Siguiente →</span>
+            <span class="h-m serif">{next.name}</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .phero{position:relative;height:82svh;min-height:520px;max-height:900px;overflow:hidden;background:var(--carbon);color:var(--sand)}
+  .phero__media{position:absolute;inset:0;overflow:hidden}
+  .phero__media :global(picture){display:block;width:100%;height:100%}
+  .phero__media :global(img){width:100%;height:100%;object-fit:cover;object-position:center 55%}
+  .phero__shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(17,15,13,.6),rgba(17,15,13,.1) 35%,rgba(17,15,13,.82))}
+  .phero__in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:calc(var(--hdr) + 1.2rem);padding-bottom:clamp(22px,3vw,40px)}
+  .phero__top{display:flex;justify-content:space-between}
+  .phero__bot{display:flex;justify-content:space-between;align-items:flex-end;gap:1.6rem;flex-wrap:wrap}
+  .phero h1{max-width:14ch}
+
+  .p-intro{max-width:26ch;line-height:1.22}
+  .pfacts{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.6rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+  .pfacts div{display:flex;flex-direction:column;gap:.2rem}
+  .pbody{display:flex;flex-direction:column;gap:1.2rem}
+  .pbody p{color:var(--carbon)}
+  .pfig{background:var(--sand)}
+  .pwide{aspect-ratio:16/9;overflow:hidden;background:var(--sand)}
+  .pwide :global(img){width:100%;height:100%;object-fit:cover}
+  .pmeta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-top:1px solid var(--rule);padding-top:1rem}
+  .pnav{display:flex;justify-content:space-between;gap:2rem;align-items:flex-end}
+  .pnav__a{display:flex;flex-direction:column;gap:.4rem;transition:opacity .4s}
+  .pnav__a--r{text-align:right;align-items:flex-end}
+  .pnav__a:hover{opacity:.6}
+  @media (max-width:900px){.pnav{flex-direction:column;align-items:flex-start;gap:1.4rem}.pnav__a--r{align-items:flex-start;text-align:left}}
+</style>

@@ -1,0 +1,136 @@
+---
+import Picture from '../Picture.astro';
+
+const projects = [
+  {
+    slug: 'punta-pacifica',
+    n: '01',
+    name: 'Punta Pacífica',
+    type: 'Residencia privada',
+    year: '2026',
+    area: '420 m²',
+    note: 'Concreto y travertino entre la ciudad y el mar',
+    img: 'project-punta',
+    alt: 'Residencia de travertino y vidrio entre palmeras, con torres de la ciudad al fondo',
+    pos: '42% center',
+    float: '0.04',
+  },
+  {
+    slug: 'cerro-ancon',
+    n: '02',
+    name: 'Cerro Ancón',
+    type: 'Casa en ladera',
+    year: '2025',
+    area: '310 m²',
+    note: 'Tres volúmenes escalonados sobre el bosque',
+    img: 'project-ancon',
+    alt: 'Casa de concreto escalonada en la ladera, entre el bosque y la neblina',
+    pos: '30% center',
+    float: '0.1',
+  },
+  {
+    slug: 'via-espana',
+    n: '03',
+    name: 'Vía España',
+    type: 'Auditoría estructural',
+    year: '2025',
+    area: '8 niveles',
+    note: 'Diagnóstico y refuerzo de un edificio de 1974',
+    img: 'project-audit',
+    alt: 'Columna de concreto con acero expuesto y andamios en un edificio de 1974',
+    pos: 'center 40%',
+    float: '',
+  },
+];
+---
+<section class="sec work" id="obra">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label"><span class="dot"></span> 05 / 11 · Obra</span>
+      <span class="label">Selección 2024 — 2026</span>
+    </div>
+
+    <div class="work__head grid mt-6">
+      <h2 class="h-xl c1-7 lines">
+        <span class="ln"><span>Lo construido</span></span>
+        <span class="ln"><span>habla por nosotros.</span></span>
+      </h2>
+      <p class="c9-13 body work__lead" data-rise>
+        Proyectos escogidos. Cada uno con su ficha, sus números y sus planos
+        disponibles para revisión.
+      </p>
+    </div>
+
+    <div class="work__grid mt-7">
+      {projects.map((p, i) => (
+        <a
+          class={`pcard pcard--${i + 1}`}
+          href={`/proyectos/${p.slug}`}
+          data-cursor="Abrir"
+          data-parallax={p.float || undefined}
+        >
+          <div class="pcard__media" data-pano={i === 2 ? '' : undefined}>
+            <Picture
+              name={p.img}
+              alt={p.alt}
+              sizes={i === 2 ? '100vw' : '(max-width:900px) 92vw, 54vw'}
+              widths={[640, 960, 1400]}
+              objectPos={p.pos}
+            />
+            <span class="pcard__cta label" aria-hidden="true">Ver ficha →</span>
+          </div>
+          <div class="pcard__row">
+            <h3 class="h-m pcard__name">{p.name}</h3>
+            <span class="label pcard__n">{p.n}</span>
+          </div>
+          <p class="mono pcard__meta">{p.type} · {p.year} · {p.area}</p>
+          <p class="body-s pcard__note">{p.note}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .work__head{align-items:end}
+  .work__lead{color:var(--stone);padding-bottom:.4rem}
+
+  /* staggered pair, then one wide plate */
+  .work__grid{
+    display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+    column-gap:var(--gap);row-gap:clamp(56px,7vw,120px);align-items:start;
+  }
+  .pcard{display:flex;flex-direction:column;gap:.45rem}
+  .pcard--1{grid-column:1/8}
+  .pcard--2{grid-column:9/-1;margin-top:clamp(120px,15vw,260px)}
+  .pcard--3{grid-column:1/-1}
+
+  .pcard__media{position:relative;overflow:hidden;background:var(--sand);margin-bottom:.7rem}
+  .pcard--1 .pcard__media{aspect-ratio:4/5;max-height:88svh}
+  .pcard--2 .pcard__media{aspect-ratio:4/5}
+  .pcard--3 .pcard__media{aspect-ratio:21/9}
+  .pcard__media :global(img){object-fit:cover;transition:transform 1.4s var(--ease)}
+  .pcard:hover .pcard__media :global(img){transform:scale(1.035)}
+
+  .pcard__cta{
+    position:absolute;left:1rem;bottom:1rem;z-index:1;
+    padding:.5rem .75rem;border-radius:2px;color:var(--paper);
+    background:rgba(29,26,22,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    opacity:0;transform:translateY(8px);
+    transition:opacity .5s var(--ease),transform .6s var(--ease);
+  }
+  .pcard:hover .pcard__cta,.pcard:focus-visible .pcard__cta{opacity:1;transform:none}
+  @media (hover:none){.pcard__cta{opacity:1;transform:none}}
+
+  .pcard__row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+  .pcard__name{transition:color .4s}
+  .pcard:hover .pcard__name{color:var(--terracotta)}
+  .pcard__n{color:var(--terracotta)}
+  .pcard__meta{color:var(--carbon);font-size:11.5px;text-transform:uppercase;letter-spacing:.1em}
+  .pcard__note{color:var(--stone);max-width:44ch}
+
+  @media (max-width:900px){
+    .pcard--1,.pcard--2,.pcard--3{grid-column:1/-1;margin-top:0}
+    .pcard--3 .pcard__media{aspect-ratio:4/3}
+  }
+</style>

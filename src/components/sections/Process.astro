@@ -1,0 +1,68 @@
+---
+const steps = [
+  { n: '01', t: 'Levantamiento', d: 'Sitio, suelo y expediente existente. Todo medido, nada supuesto.' },
+  { n: '02', t: 'Anteproyecto', d: 'Dos o tres opciones con costo estimado. Se elige con números.' },
+  { n: '03', t: 'Ingeniería', d: 'Cálculo estructural, instalaciones y detalle constructivo.' },
+  { n: '04', t: 'Permisos', d: 'MIVIOT y municipio. No se moviliza obra sin aprobación.' },
+  { n: '05', t: 'Obra', d: 'Supervisión, control de calidad y acta de entrega firmada.' },
+];
+---
+<section class="sec process" id="proceso">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label"><span class="dot"></span> 07 / 11 · Proceso</span>
+      <span class="label">Simple &amp; verificable</span>
+    </div>
+
+    <div class="grid mt-6 process__head">
+      <h2 class="h-xl c1-7 lines">
+        <span class="ln"><span>Cinco pasos.</span></span>
+        <span class="ln"><span>Una sola firma.</span></span>
+      </h2>
+      <p class="c9-13 body process__lead" data-rise>
+        El mismo responsable responde por el diseño, el permiso y la obra.
+        Sin traspasos, sin «eso lo vio otro».
+      </p>
+    </div>
+
+    <div class="process__rail mt-8">
+      <div class="process__line" data-line></div>
+      <ol class="process__row">
+        {steps.map((s) => (
+          <li class="pstep" data-rise>
+            <span class="label pstep__n">{s.n}</span>
+            <h3 class="h-s pstep__t">{s.t}</h3>
+            <p class="body-s pstep__d">{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="process__foot mt-6" data-rise>
+      <a href="/manual" class="link-arrow label up">Ver el manual técnico <span class="ar" aria-hidden="true">→</span></a>
+      <span class="label">MSI-RRA-01 · Rev. 0</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process__lead{color:var(--stone);padding-bottom:.4rem}
+  .process__rail{position:relative;padding-top:2.2rem}
+  .process__line{position:absolute;top:0;left:0;right:0;height:1px;background:var(--terracotta);opacity:.85}
+  .process__row{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(1rem,2vw,2.4rem)}
+  .pstep{display:flex;flex-direction:column;gap:.6rem;position:relative;padding-top:.4rem}
+  .pstep::before{
+    content:'';position:absolute;top:-2.28rem;left:0;width:5px;height:5px;border-radius:50%;
+    background:var(--terracotta);transform:translateY(-50%);
+  }
+  .pstep__n{color:var(--terracotta)}
+  .pstep__d{color:var(--stone);max-width:24ch}
+  .process__foot{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-top:1.4rem;border-top:1px solid var(--rule)}
+  @media (max-width:900px){
+    .process__row{grid-template-columns:1fr;gap:1.6rem;border-left:1px solid var(--terracotta);padding-left:1.2rem}
+    .process__line{display:none}
+    .process__rail{padding-top:.4rem}
+    .pstep::before{display:none}
+    .process__foot{flex-direction:column;gap:.5rem}
+  }
+</style>

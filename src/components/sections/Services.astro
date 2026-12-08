@@ -1,0 +1,121 @@
+---
+import Picture from '../Picture.astro';
+
+const services = [
+  {
+    n: '01',
+    title: 'Diseño residencial',
+    lead: 'Del primer boceto al permiso aprobado.',
+    body: 'Casas y residencias pensadas desde la estructura. Presupuestos que se sostienen, planos que se entienden, decisiones que puedes auditar.',
+    items: ['Anteproyecto', 'Diseño estructural', 'Documentación ejecutiva', 'Presupuesto por partidas'],
+    img: 'interior-hero',
+    alt: 'Interior de doble altura con pared de vidrio abierta al jardín',
+  },
+  {
+    n: '02',
+    title: 'Auditorías estructurales',
+    lead: 'Evaluación independiente, con base normativa.',
+    body: 'Diagnóstico de lo que ya está construido. Informe claro, con hallazgos priorizados y costos estimados. Sin alarmismo, sin letra pequeña.',
+    items: ['Inspección en sitio', 'Ensayos y medición', 'Informe REP-2021', 'Recomendaciones priorizadas'],
+    img: 'project-audit',
+    alt: 'Edificio de concreto existente bajo inspección estructural',
+  },
+  {
+    n: '03',
+    title: 'Permisos y obra',
+    lead: 'MIVIOT y municipio, sin detener la obra.',
+    body: 'Gestionamos la tramitología completa y supervisamos la ejecución. Un solo responsable desde el expediente hasta la entrega.',
+    items: ['Gestión MIVIOT', 'Permisos municipales', 'Supervisión de obra', 'Control de calidad y entrega'],
+    img: 'method-land',
+    alt: 'Terreno en ladera con estacas de replanteo al amanecer',
+  },
+];
+---
+<section class="sec services" id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label"><span class="dot"></span> 03 / 11 · Servicios</span>
+      <span class="label">Tres frentes, un responsable</span>
+    </div>
+
+    <div class="services__head grid mt-6">
+      <h2 class="h-xl c1-7 lines">
+        <span class="ln"><span>Lo que hacemos,</span></span>
+        <span class="ln"><span>sin adornos.</span></span>
+      </h2>
+      <p class="c9-13 body services__lead" data-rise>
+        La mayoría de los estudios vende visión. Nosotros vendemos certeza:
+        proceso transparente y competencia estructural.
+      </p>
+    </div>
+
+    <div class="services__list mt-8" data-stagger>
+      {services.map((s) => (
+        <article class="svc" data-rise data-cursor="Ver">
+          <a href="#contacto" class="svc__link" aria-label={`${s.title} — consultar`}>
+            <span class="label svc__n">{s.n}</span>
+            <div class="svc__body">
+              <h3 class="h-l svc__title">{s.title}</h3>
+              <p class="body-l svc__lead">{s.lead}</p>
+              <p class="body svc__p">{s.body}</p>
+              <ul class="svc__items">
+                {s.items.map((i) => <li class="label">{i}</li>)}
+              </ul>
+            </div>
+            <div class="svc__media">
+              <div class="svc__frame" data-wipe>
+                <Picture name={s.img} alt={s.alt} sizes="(max-width:900px) 100vw, 34vw" widths={[640,960,1400]} />
+              </div>
+              <span class="svc__tag label"><b>{s.n}</b>{s.title}</span>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services__head{align-items:end}
+  .services__lead{padding-bottom:.4rem;color:var(--stone)}
+  .services__list{border-top:1px solid var(--rule)}
+  .svc{border-bottom:1px solid var(--rule)}
+  .svc__link{
+    display:grid;grid-template-columns:44px minmax(0,1fr) minmax(340px,.95fr);
+    gap:clamp(1rem,2vw,2.2rem);align-items:center;
+    padding-block:clamp(1.6rem,2.6vw,2.6rem);position:relative;
+  }
+  .svc__n{color:var(--terracotta);align-self:start;padding-top:1.15rem}
+  .svc__title{transition:transform .6s var(--ease)}
+  .svc__lead{margin-top:.5rem;color:var(--carbon);max-width:40ch}
+  .svc__p{margin-top:1rem;color:var(--stone);max-width:52ch}
+  .svc__items{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:1.1rem}
+  .svc__items li{font-size:9.5px;padding:.3rem .55rem;border:1px solid var(--rule-mid);border-radius:2px;color:var(--stone)}
+  .svc__media{display:flex;flex-direction:column;gap:.7rem;align-self:center}
+  .svc__frame{
+    position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sand);
+  }
+  .svc__frame :global(picture){display:block;width:100%;height:100%}
+  .svc__frame :global(img){filter:saturate(.62) brightness(.99);transition:filter .8s var(--ease)}
+  .svc:hover .svc__frame :global(img){filter:saturate(1)}
+  .svc__tag{
+    display:flex;align-items:baseline;gap:.55rem;
+    opacity:0;transform:translateY(6px);
+    transition:opacity .7s var(--ease) .35s,transform .7s var(--ease) .35s;
+  }
+  .svc__tag b{font-weight:400;color:var(--terracotta);font-size:9.5px}
+  .svc__frame.is-in + .svc__tag{opacity:1;transform:none}
+  .svc:hover .svc__title{transform:translateX(6px)}
+  .svc::after{
+    content:'';position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--terracotta);
+    transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease);
+  }
+  .svc:hover::after{transform:scaleX(1)}
+  @media (max-width:900px){
+    .svc__link{grid-template-columns:36px minmax(0,1fr);gap:1rem}
+    .svc__media{grid-column:1/-1;margin-top:.6rem;order:3}
+    .svc__frame{aspect-ratio:16/10}
+    .svc__tag{opacity:1;transform:none}
+    .svc__items{margin-top:.9rem}
+  }
+</style>

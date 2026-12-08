@@ -1,0 +1,49 @@
+---
+import manifest from '../data/image-manifest.json';
+
+interface Props {
+  name: string;
+  alt: string;
+  sizes?: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  priority?: boolean;
+  widths?: number[];
+  objectPos?: string;
+}
+const {
+  name,
+  alt,
+  sizes = '100vw',
+  class: cls = '',
+  loading = 'lazy',
+  priority = false,
+  widths = [640, 960, 1400],
+  objectPos = 'center',
+} = Astro.props;
+
+/* Only advertise variants that actually exist for this plate: a source
+   narrower than 1400 was never exported at that width, and a srcset entry
+   pointing at a missing file is a guaranteed 404. */
+const available: number[] = (manifest as Record<string, number[]>)[name] ?? [960];
+const use = widths.filter((w) => available.includes(w));
+const set = use.length ? use : [available[available.length - 1]];
+
+const list = (ext: string) => set.map((w) => `/img/${name}-${w}.${ext} ${w}w`).join(', ');
+const fallback = set[Math.min(set.length - 1, Math.floor(set.length / 2))];
+---
+<picture>
+  <source type="image/avif" srcset={list('avif')} sizes={sizes} />
+  <source type="image/webp" srcset={list('webp')} sizes={sizes} />
+  <img
+    src={`/img/${name}-${fallback}.jpg`}
+    srcset={list('jpg')}
+    sizes={sizes}
+    alt={alt}
+    class={cls}
+    loading={priority ? 'eager' : loading}
+    decoding={priority ? 'sync' : 'async'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    style={`object-position:${objectPos}`}
+  />
+</picture>

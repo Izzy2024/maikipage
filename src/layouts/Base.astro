@@ -1,0 +1,65 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Cursor from '../components/Cursor.astro';
+import Preloader from '../components/Preloader.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: string;
+  image?: string;
+  headerTone?: 'dark' | 'light';
+}
+const {
+  title,
+  description = 'Diseño estructural, permisos y supervisión en Panamá. Arquitectura simple, humana y verificable.',
+  current = '',
+  image = '/img/hero.jpg',
+  headerTone = 'dark',
+} = Astro.props;
+const full = `${title} — Normal Architect`;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#1D1A16" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Normal Architect" />
+  <meta property="og:title" content={full} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL(image, Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preload" href="/fonts/Poppins-300-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/InstrumentSerif-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/IBMPlexMono-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+  <script is:inline>
+    if (sessionStorage.getItem('na-pre')) document.documentElement.classList.add('pre-done');
+    document.documentElement.classList.add('js');
+  </script>
+  <noscript><style>.pre{display:none!important}[data-rise],[data-fade]{opacity:1!important;transform:none!important}</style></noscript>
+  <ClientRouter />
+</head>
+<body>
+  <Preloader />
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <Header current={current} tone={headerTone} />
+  <main id="main"><slot /></main>
+  <Footer />
+  <Cursor />
+  <script>
+    import '../scripts/motion.ts';
+  </script>
+</body>
+</html>

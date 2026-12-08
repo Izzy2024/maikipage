@@ -1,0 +1,126 @@
+<section class="sec sec-ink certainty" id="medicion" data-ruler>
+  <div class="axis" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label"><span class="dot"></span> 02 / 11 · Medición</span>
+      <span class="label">Panamá · REP-2021</span>
+    </div>
+
+    <div class="grid mt-6 certainty__top">
+      <div class="c1-7">
+        <h2 class="h-xl lines" style="max-width:18ch">
+          <span class="ln"><span>La certeza</span></span>
+          <span class="ln"><span>tiene un número.</span></span>
+        </h2>
+        <p class="body-l mt-3" style="max-width:44ch;color:rgba(240,234,224,.72)">
+          La medimos, diseñamos para ella y la escribimos en el contrato
+          antes de mover un solo saco de cemento.
+        </p>
+      </div>
+      <div class="c9-13 certainty__read" aria-live="polite">
+        <div class="certainty__num">
+          <span class="num-xl" data-ruler-num>±5</span>
+          <span class="certainty__unit" data-ruler-unit>mm</span>
+        </div>
+        <p class="certainty__cap" data-ruler-cap>Tolerancia de excavación y fundición</p>
+      </div>
+    </div>
+
+    <div class="ruler mt-6">
+      <div class="ruler__scale" aria-hidden="true"></div>
+      <div class="ruler__base" aria-hidden="true"></div>
+      <div class="ruler__needle" aria-hidden="true"><span></span></div>
+
+      <div class="ruler__stops">
+        <button class="stop" data-stop data-val="±5" data-unit="mm" data-cap="Tolerancia de excavación y fundición" data-pos="9" style="--p:9%" aria-current="true">
+          <span class="stop__tick"></span>
+          <span class="stop__lbl">Tolerancia estructural</span>
+          <span class="stop__val">±5 mm</span>
+        </button>
+        <button class="stop" data-stop data-val="±2" data-unit="mm" data-cap="Nivel de piso terminado, losa a losa" data-pos="36" style="--p:36%">
+          <span class="stop__tick"></span>
+          <span class="stop__lbl">Nivel de piso</span>
+          <span class="stop__val">±2 mm</span>
+        </button>
+        <button class="stop" data-stop data-val="0" data-unit="días" data-cap="Desviación del cronograma contractual" data-pos="64" style="--p:64%">
+          <span class="stop__tick"></span>
+          <span class="stop__lbl">Cronograma</span>
+          <span class="stop__val">0 días</span>
+        </button>
+        <button class="stop" data-stop data-val="100" data-unit="%" data-cap="Permisos aprobados antes de movilizar" data-pos="90" style="--p:90%">
+          <span class="stop__tick"></span>
+          <span class="stop__lbl">Permisos</span>
+          <span class="stop__val">100 %</span>
+        </button>
+      </div>
+
+      <div class="ruler__foot">
+        <span class="label">00</span>
+        <span class="label">Contrato firmado</span>
+        <span class="label">100</span>
+      </div>
+    </div>
+
+    <div class="certainty__grid" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+  .certainty{overflow:hidden;padding-block:clamp(56px,6.4vw,110px)}
+  .certainty__top{align-items:end}
+  .certainty__read{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:.4rem;min-width:0}
+  .certainty__num{display:flex;align-items:baseline;gap:.3rem;justify-content:flex-end}
+  .certainty__num .num-xl{color:var(--sand);font-size:clamp(54px,6.8vw,104px);line-height:.82;letter-spacing:-.035em}
+  .certainty__unit{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--terracotta)}
+  .certainty__cap{margin-top:.6rem;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(240,234,224,.5);max-width:22ch;line-height:1.7}
+
+  .ruler{position:relative;padding-top:0}
+  .ruler__base{position:absolute;left:0;right:0;top:0;height:1px;background:rgba(240,234,224,.22)}
+  .ruler__scale{
+    position:absolute;left:0;right:0;top:-9px;height:10px;
+    background-image:
+      repeating-linear-gradient(90deg,rgba(240,234,224,.45) 0 1px,transparent 1px 1%),
+      repeating-linear-gradient(90deg,rgba(240,234,224,.85) 0 1px,transparent 1px 10%);
+    background-size:100% 5px,100% 10px;
+    background-repeat:no-repeat;
+    background-position:bottom left;
+    opacity:.9;
+  }
+  .ruler__needle{
+    position:absolute;top:-22px;left:9%;height:44px;width:1px;
+    background:var(--terracotta);transition:left 1s var(--ease);
+  }
+  .ruler__needle span{
+    position:absolute;top:-4px;left:-3px;width:7px;height:7px;border-radius:50%;
+    background:var(--terracotta);box-shadow:0 0 0 4px rgba(200,145,95,.16);
+  }
+  .ruler__stops{position:relative;display:block;height:104px;margin-top:1.8rem}
+  .stop{
+    position:absolute;left:var(--p);top:0;transform:translateX(-.5px);
+    display:flex;flex-direction:column;gap:.55rem;text-align:left;
+    padding-top:0;color:rgba(240,234,224,.55);
+    transition:color .45s var(--ease);
+  }
+  .stop__tick{display:block;width:1px;height:14px;background:currentColor;opacity:.6}
+  .stop__lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+  .stop__val{font-family:var(--serif);font-size:clamp(18px,1.6vw,24px);letter-spacing:-.01em;color:rgba(240,234,224,.82);transition:color .45s}
+  .stop:hover{color:rgba(240,234,224,.85)}
+  .stop[aria-current='true']{color:var(--terracotta)}
+  .stop[aria-current='true'] .stop__val{color:var(--sand)}
+  .stop[aria-current='true'] .stop__tick{height:22px;opacity:1}
+  .ruler__foot{display:flex;justify-content:space-between;padding-top:.9rem;border-top:1px solid rgba(240,234,224,.08);margin-top:.2rem}
+
+  .certainty__grid{
+    position:absolute;inset:0;pointer-events:none;z-index:-1;
+    background-image:linear-gradient(90deg,rgba(240,234,224,.045) 1px,transparent 1px);
+    background-size:8.3333% 100%;
+    mask-image:linear-gradient(to bottom,transparent,#000 18%);
+  }
+  @media (max-width:900px){
+    .certainty__read{align-items:flex-start;text-align:left;margin-top:2rem}
+    .ruler__stops{height:auto;display:flex;flex-direction:column;gap:1.3rem;margin-top:1.8rem}
+    .stop{position:static;flex-direction:row;align-items:baseline;gap:.9rem;flex-wrap:wrap}
+    .stop__tick{display:none}
+    .ruler__needle{display:none}
+  }
+</style>

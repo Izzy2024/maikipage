@@ -1,0 +1,47 @@
+---
+const nums = [
+  { v: '11', l: 'Años de práctica', d: 'Desde 2015, en la provincia de Panamá.' },
+  { v: '46', l: 'Proyectos entregados', d: 'Residencial, auditoría y supervisión.' },
+  { v: '4', l: 'Proyectos por año, nunca más', d: 'Para poder supervisar cada uno.' },
+  { v: '0', l: 'Obras sin permiso', d: 'Sin excepciones, sin «luego lo arreglamos».' },
+];
+---
+<section class="sec sec-ink numbers" id="estudio">
+  <div class="axis" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label"><span class="dot"></span> 10 / 11 · Estudio</span>
+      <span class="label">Ciudad de Panamá</span>
+    </div>
+
+    <div class="grid mt-6 numbers__head">
+      <h2 class="h-l c1-6">Un estudio pequeño, a propósito.</h2>
+      <p class="c8-13 body numbers__lead" data-rise>
+        No escalamos para crecer. Escalamos para poder firmar lo que construimos.
+      </p>
+    </div>
+
+    <div class="numbers__row mt-7" data-stagger>
+      {nums.map((n) => (
+        <div class="nstat" data-rise>
+          <span class="num-xl" data-count={n.v}>{n.v}</span>
+          <span class="label nstat__l">{n.l}</span>
+          <p class="body-s nstat__d">{n.d}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .numbers__lead{color:rgba(240,234,224,.6);align-self:end;padding-bottom:.5rem}
+  .numbers__row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.4rem,3vw,3.4rem);border-top:1px solid var(--rule-inv);padding-top:2rem}
+  .nstat{display:flex;flex-direction:column;gap:.7rem}
+  .nstat .num-xl{color:var(--sand)}
+  .nstat__l{color:rgba(240,234,224,.8)}
+  .nstat__d{color:rgba(240,234,224,.45);max-width:24ch}
+  @media (max-width:900px){
+    .numbers__row{grid-template-columns:1fr 1fr;gap:2rem}
+    .nstat__d{max-width:none}
+  }
+</style>

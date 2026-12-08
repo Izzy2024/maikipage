@@ -1,0 +1,112 @@
+---
+import Picture from '../Picture.astro';
+
+const stages = [
+  { i: '01', t: 'Levantamiento', v: '±5', u: 'mm', c: 'Medición en sitio. Sin planos originales, sin supuestos.' },
+  { i: '02', t: 'Cálculo', v: '210', u: 'kgf/cm²', c: 'Verificación de capacidad del soporte según REP-2021.' },
+  { i: '03', t: 'Plano', v: '1:10', u: 'escala', c: 'Detalle dibujado a escala de construcción, acotado.' },
+  { i: '04', t: 'Especificación', v: 'ASTM', u: 'C881', c: 'Producto, dosis y procedimiento por escrito, con ficha técnica.' },
+  { i: '05', t: 'Obra', v: '28', u: 'días', c: 'Curado controlado, registro fotográfico y acta de entrega.' },
+];
+---
+<section class="sec sec-ink detail" id="detalle" data-stages>
+  <div class="axis" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label"><span class="dot"></span> 06 / 11 · Detalle</span>
+      <span class="label">D-04 · Conexión viga–columna</span>
+    </div>
+
+    <div class="grid mt-6 detail__top">
+      <h2 class="h-xl c1-7 lines">
+        <span class="ln"><span>Un detalle,</span></span>
+        <span class="ln"><span>cinco estados.</span></span>
+      </h2>
+      <p class="c9-13 body detail__lead" data-rise>
+        Del lápiz en obra al acta firmada. Cada etapa deja un documento
+        que se puede revisar, medir y auditar.
+      </p>
+    </div>
+
+    <div class="grid mt-8 detail__body">
+      <div class="c1-5 detail__ctrl">
+        <div class="detail__bar"><span data-stage-bar></span></div>
+        <ol class="detail__steps">
+          {stages.map((s, k) => (
+            <li>
+              <button class="dstep" data-stage-btn data-val={s.v} data-unit={s.u} data-cap={s.c} aria-pressed={k === 0 ? 'true' : 'false'}>
+                <span class="label dstep__n">{s.i}</span>
+                <span class="dstep__t">{s.t}</span>
+                <span class="label dstep__v">{s.v} {s.u}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <p class="label detail__idx">Estado <span data-stage-idx>01</span> / 05</p>
+      </div>
+
+      <div class="c6-13">
+        <figure class="detail__fig">
+          <Picture name="detail" alt="Detalle constructivo dibujado a mano: sección de conexión viga-columna con cotas y anotaciones" sizes="(max-width:900px) 100vw, 55vw" widths={[640,960,1400]} />
+          <figcaption class="detail__cap label">D-04 · Escala 1:10 · Hoja A3</figcaption>
+          <div class="detail__hud">
+            <span class="detail__val" data-stage-val>±5</span>
+            <span class="label detail__unit" data-stage-unit>mm</span>
+            <p class="detail__note" data-stage-note>{stages[0].c}</p>
+          </div>
+          <div class="detail__grid" aria-hidden="true"></div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .detail__lead{color:rgba(240,234,224,.62);padding-bottom:.4rem}
+  .detail__ctrl{display:flex;flex-direction:column}
+  .detail__bar{height:1px;background:rgba(240,234,224,.18);position:relative;overflow:hidden;margin-bottom:1.4rem}
+  .detail__bar span{position:absolute;inset:0;background:var(--terracotta);transform-origin:left;transform:scaleX(.2);transition:transform .8s var(--ease)}
+  .detail__steps{display:flex;flex-direction:column}
+  .dstep{
+    display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:.8rem;align-items:baseline;
+    width:100%;text-align:left;padding-block:1.05rem;
+    border-bottom:1px solid rgba(240,234,224,.12);
+    color:rgba(240,234,224,.42);transition:color .45s var(--ease),padding-left .5s var(--ease);
+  }
+  .dstep__t{font-family:var(--serif);font-size:clamp(20px,2.1vw,30px);letter-spacing:-.01em;line-height:1.1}
+  .dstep__v{font-size:9px;letter-spacing:.14em}
+  .dstep__n{color:inherit}
+  .dstep:hover{color:rgba(240,234,224,.8);padding-left:.4rem}
+  .dstep[aria-pressed='true']{color:var(--sand);padding-left:.4rem}
+  .dstep[aria-pressed='true'] .dstep__n{color:var(--terracotta)}
+  .detail__idx{margin-top:1.2rem}
+
+  .detail__fig{position:relative;overflow:hidden;background:#1a1714;aspect-ratio:4/3;margin:0}
+  .detail__fig>:global(picture){display:block;width:100%;height:100%}
+  .detail__fig :global(img){width:100%;height:100%;object-fit:cover;display:block;opacity:.92;transform:scale(1.01);filter:brightness(.94) contrast(1.04)}
+  .detail__cap{
+    position:absolute;top:1rem;left:1rem;color:rgba(240,234,224,.7);
+    background:rgba(17,15,13,.45);padding:.35rem .5rem;backdrop-filter:blur(6px);
+  }
+  .detail__hud{
+    position:absolute;left:0;right:0;bottom:0;
+    display:grid;grid-template-columns:auto 1fr;align-items:end;gap:.2rem 1rem;
+    padding:clamp(1rem,2vw,1.6rem);
+    background:linear-gradient(to top,rgba(17,15,13,.92),rgba(17,15,13,.55) 60%,transparent);
+  }
+  .detail__val{font-family:var(--serif);font-size:clamp(42px,5vw,72px);line-height:.8;letter-spacing:-.03em;color:var(--sand)}
+  .detail__unit{align-self:end;padding-bottom:.35rem;color:var(--terracotta)}
+  .detail__note{grid-column:1/-1;margin-top:.7rem;max-width:44ch;font-size:13.5px;line-height:1.5;color:rgba(240,234,224,.6)}
+  .detail__grid{
+    position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(90deg,rgba(240,234,224,.07) 1px,transparent 1px),
+      linear-gradient(rgba(240,234,224,.07) 1px,transparent 1px);
+    background-size:12.5% 12.5%;
+    mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);
+    mix-blend-mode:overlay;
+  }
+  @media (max-width:900px){
+    .detail__fig{aspect-ratio:4/5;margin-top:1.4rem}
+  }
+</style>

@@ -1,0 +1,93 @@
+---
+const chapters = [
+  ['01', 'Reporte de daños', 'Fotos F1–F3, medición de grietas, clasificación'],
+  ['02', 'Solución propuesta', 'Elemento, dimensiones, f\'c / fy, verificación del soporte'],
+  ['03', 'Fichas gráficas', 'Dimensiones acotadas con tabla de valores'],
+  ['04', 'Conexiones', 'Anclajes, pernos, empotramientos, placas y soldadura'],
+  ['05', 'Materiales', 'Concreto, acero, morteros, epóxicos y fichas técnicas'],
+];
+---
+<section class="sec sec-sand norma" id="norma">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label"><span class="dot"></span> 08 / 11 · Norma</span>
+      <span class="label">MSI-RRA-01 · Rev. 0</span>
+    </div>
+
+    <div class="grid mt-6 norma__body">
+      <div class="c1-6">
+        <h2 class="h-xl lines">
+          <span class="ln"><span>El manual que</span></span>
+          <span class="ln"><span>ordena la</span></span>
+          <span class="ln"><span>conversación.</span></span>
+        </h2>
+        <p class="body-l mt-3" style="max-width:40ch;color:var(--stone)">
+          Qué información hace falta, en qué orden y con qué norma de referencia.
+          Sin visitas repetidas, sin supuestos, sin presupuestos que cambian a mitad de camino.
+        </p>
+        <div class="norma__ctas mt-4">
+          <a href="/manual" class="btn" data-cursor="Leer">Abrir el manual <span aria-hidden="true">→</span></a>
+          <a href="/manual#descargar" class="label up link-line">Descargar PDF · 1.2 MB</a>
+        </div>
+        <dl class="norma__meta mt-5">
+          <div><dt class="label">Marco</dt><dd class="mono">REP-2021 · ACI 562 · ACI 224R · BRE DG 251</dd></div>
+          <div><dt class="label">Alcance</dt><dd class="mono">Reparación, remodelación y adaptación</dd></div>
+          <div><dt class="label">Vigencia</dt><dd class="mono">Noviembre 2026</dd></div>
+        </dl>
+      </div>
+
+      <div class="c7-13 norma__doc-wrap" data-rise>
+        <article class="doc" aria-label="Portada del manual MSI-RRA-01">
+          <header class="doc__top">
+            <span class="label">Normal Architect</span>
+            <span class="label">MSI-RRA-01</span>
+          </header>
+          <div class="doc__rule rule-t"></div>
+          <div class="doc__body">
+            <span class="label doc__kick">Manual técnico</span>
+            <h3 class="doc__title">Manual de Solicitud de Información</h3>
+            <p class="doc__sub">Proyectos de reparación, remodelación o adaptación de elementos estructurales ya construidos</p>
+          </div>
+          <ol class="doc__toc">
+            {chapters.map(([n, t]) => (
+              <li><span class="mono">{n}</span><span class="doc__t">{t}</span><span class="doc__dots"></span></li>
+            ))}
+          </ol>
+          <footer class="doc__foot">
+            <span class="label">Rev. 0 · Nov 2026</span>
+            <span class="label">15 pág.</span>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .norma__ctas{display:flex;align-items:center;gap:1.8rem;flex-wrap:wrap}
+  .norma__meta{display:flex;flex-direction:column;gap:.8rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+  .norma__meta div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:1rem;align-items:baseline}
+  .norma__meta dd{font-size:11.5px;color:var(--carbon);letter-spacing:.02em}
+
+  .norma__doc-wrap{display:flex;justify-content:flex-end;align-items:flex-start}
+  .doc{
+    width:min(100%,480px);background:var(--paper);color:var(--carbon);
+    padding:clamp(1.4rem,2.2vw,2.1rem);
+    box-shadow:0 1px 0 rgba(29,26,22,.06),0 24px 60px -30px rgba(29,26,22,.45);
+    display:flex;flex-direction:column;gap:1.1rem;position:relative;
+    transition:transform .8s var(--ease),box-shadow .8s var(--ease);
+  }
+  .doc:hover{transform:translateY(-6px);box-shadow:0 1px 0 rgba(29,26,22,.06),0 40px 80px -40px rgba(29,26,22,.55)}
+  .doc__top{display:flex;justify-content:space-between;align-items:baseline}
+  .doc__body{display:flex;flex-direction:column;gap:.7rem;padding-block:.6rem}
+  .doc__kick{color:var(--terracotta)}
+  .doc__title{font-family:var(--serif);font-size:clamp(26px,2.4vw,36px);line-height:1.05;letter-spacing:-.02em;max-width:14ch}
+  .doc__sub{font-size:12.5px;line-height:1.5;color:var(--stone);max-width:38ch}
+  .doc__toc{display:flex;flex-direction:column;gap:.55rem;border-top:1px solid var(--rule);padding-top:1rem}
+  .doc__toc li{display:flex;align-items:baseline;gap:.6rem}
+  .doc__toc .mono{font-size:10px;color:var(--terracotta)}
+  .doc__t{font-size:12.5px}
+  .doc__dots{flex:1;height:1px;background:var(--rule);transform:translateY(-.2rem)}
+  .doc__foot{display:flex;justify-content:space-between;border-top:1px solid var(--rule);padding-top:.8rem}
+  @media (max-width:900px){.norma__doc-wrap{justify-content:flex-start;margin-top:2rem}}
+</style>

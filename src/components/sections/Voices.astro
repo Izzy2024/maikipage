@@ -1,0 +1,36 @@
+<section class="sec sec-sand voices" id="voces">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label"><span class="dot"></span> 09 / 11 · Voces</span>
+      <span class="label">Clientes</span>
+    </div>
+
+    <div class="voices__grid mt-7">
+      <figure class="voice" data-rise>
+        <blockquote class="voice__q serif">
+          «El informe llegó con dos partidas por atender y su costo estimado.
+          No hubo sorpresas después.»
+        </blockquote>
+        <figcaption class="label">M. Arosemena · Punta Pacífica</figcaption>
+      </figure>
+      <figure class="voice" data-rise>
+        <blockquote class="voice__q serif tone-2">
+          «Pasamos once meses sin una sola visita perdida al municipio.
+          Eso, para mí, fue el proyecto.»
+        </blockquote>
+        <figcaption class="label">R. Bethancourt · Costa del Este</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .voices__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,7rem);align-items:start}
+  .voice{display:flex;flex-direction:column;gap:1.6rem}
+  .voice__q{
+    font-size:clamp(24px,3.1vw,44px);line-height:1.16;letter-spacing:-.018em;
+    text-indent:-.42em;
+  }
+  .voice figcaption{color:var(--stone)}
+  @media (max-width:900px){.voices__grid{grid-template-columns:1fr;gap:3rem}}
+</style>

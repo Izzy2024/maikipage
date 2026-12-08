@@ -1,0 +1,77 @@
+---
+import Signet from './Signet.astro';
+const year = 2026;
+---
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid" style="row-gap:clamp(28px,4vw,56px)">
+      <div style="grid-column:span 4" class="stack-3">
+        <Signet class="foot__signet" />
+        <p class="body-s" style="max-width:26ch;color:rgba(240,234,224,.66)">
+          Arquitectura estructural, permisos y supervisión en Panamá.
+        </p>
+      </div>
+
+      <div style="grid-column:span 2" class="stack-2">
+        <span class="label">Estudio</span>
+        <a href="/#estudio" class="body-s">Nosotros</a>
+        <a href="/#metodo" class="body-s">Método</a>
+        <a href="/#proceso" class="body-s">Proceso</a>
+      </div>
+
+      <div style="grid-column:span 2" class="stack-2">
+        <span class="label">Servicios</span>
+        <a href="/#servicios" class="body-s">Diseño residencial</a>
+        <a href="/#servicios" class="body-s">Auditorías</a>
+        <a href="/#servicios" class="body-s">Permisos y obra</a>
+      </div>
+
+      <div style="grid-column:span 2" class="stack-2">
+        <span class="label">Documentos</span>
+        <a href="/manual" class="body-s">MSI-RRA-01</a>
+        <a href="/manual" class="body-s">Ficha FRD</a>
+        <a href="/manual" class="body-s">Ficha FSP</a>
+      </div>
+
+      <div style="grid-column:span 2" class="stack-2">
+        <span class="label">Contacto</span>
+        <a href="mailto:estudio@normalarchitect.com" class="body-s">estudio@normalarchitect.com</a>
+        <a href="tel:+50760000000" class="body-s">+507 6000-0000</a>
+        <span class="body-s tone-3">Ciudad de Panamá</span>
+      </div>
+    </div>
+
+    <div class="foot__wm mt-6" aria-hidden="true">Normal <em>Architect</em></div>
+
+    <div class="foot__legal">
+      <span class="label">© {year} Normal Architect</span>
+      <span class="label">Simple &amp; Human Architecture</span>
+      <span class="label"><span data-clock="America/Panama">--:--</span> · Panamá</span>
+      <a class="label" href="/manual">Manual técnico</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* Signet is a child component: Astro's scope id never lands on it */
+  .foot :global(.foot__signet){width:42px;height:auto;color:var(--sand);flex-shrink:0}
+  .foot :global(.foot__signet path:last-child){stroke:var(--terracotta)}
+
+  /* Closing lockup — tracked caps, no effects. Brand rules: no gradients. */
+  .foot :global(.foot__wm){
+    font-family:var(--sans);font-weight:400;
+    font-size:clamp(26px,5.6vw,78px);
+    line-height:1;letter-spacing:.19em;
+    text-transform:uppercase;white-space:nowrap;
+    color:var(--sand);opacity:.92;
+    padding-top:.14em;display:block;
+  }
+  .foot :global(.foot__wm) em{
+    font-family:var(--serif);font-style:italic;letter-spacing:.02em;
+    text-transform:none;color:var(--terracotta);
+  }
+  .foot__legal{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem;
+    padding-block:1.25rem;border-top:1px solid var(--rule-inv);margin-top:clamp(18px,2.4vw,36px);
+  }
+</style>

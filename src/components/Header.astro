@@ -1,0 +1,42 @@
+---
+import Signet from './Signet.astro';
+const { current = '', tone = 'dark' } = Astro.props;
+const items = [
+  { href: '/#obra', label: 'Obra', id: 'obra' },
+  { href: '/#metodo', label: 'Método', id: 'metodo' },
+  { href: '/#estudio', label: 'Estudio', id: 'estudio' },
+  { href: '/manual', label: 'Manual', id: 'manual' },
+];
+---
+<header class={`hdr${tone === 'light' ? ' hdr--light' : ''}`}>
+  <div class="wrap hdr__in">
+    <a class="brand" href="/" aria-label="Normal Architect — inicio">
+      <Signet />
+      <span class="brand__name">Normal Architect</span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      {items.map((it) => (
+        <a href={it.href} aria-current={current === it.id ? 'true' : 'false'}>{it.label}</a>
+      ))}
+    </nav>
+
+    <a class="hdr__cta" href="/#contacto" data-magnetic>Iniciar proyecto</a>
+    <button class="burger" aria-label="Menú" aria-expanded="false" aria-controls="menu">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu">
+  <div class="wrap" style="width:100%">
+    {items.map((it, i) => (
+      <a href={it.href} style={`--i:${i}`}>{it.label}</a>
+    ))}
+    <a href="/#contacto" style={`--i:${items.length}`}>Contacto</a>
+    <div class="menu__foot">
+      <span class="label dk">Ciudad de Panamá</span>
+      <span class="label dk"><span data-clock="America/Panama">--:--</span> · GMT-5</span>
+    </div>
+  </div>
+</div>

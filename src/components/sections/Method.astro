@@ -1,0 +1,130 @@
+---
+import Picture from '../Picture.astro';
+
+const steps = [
+  {
+    n: '01', title: 'Terreno', val: '+0.00 m', unit: 'nivel de desplante',
+    body: 'Encontramos el terreno antes de comprarlo. Estudio de suelo, orientación, acceso y riesgo de inundación: el lote se aprueba o se descarta con datos.',
+    img: 'method-land', alt: 'Terreno en ladera con estacas de replanteo entre vegetación',
+  },
+  {
+    n: '02', title: 'Forma', val: '1:10', unit: 'detalle constructivo',
+    body: 'La casa voltea la espalda a la calle. Patios, pliegues y muros profundos controlan la luz, la lluvia y el ruido antes de que entren.',
+    img: 'method-form', alt: 'Muro ciego de concreto hacia la calle con vegetación sobre el pretil',
+  },
+  {
+    n: '03', title: 'Materia', val: '210', unit: 'kgf/cm² · f\'c',
+    body: 'Concreto, madera, piedra. Materiales honestos y verificables, sin acabados que escondan lo que en realidad sostiene la casa.',
+    img: 'method-matter', alt: 'Detalle de concreto, teca y revoque de cal encontrados en una esquina',
+  },
+  {
+    n: '04', title: 'Ritmo', val: '06:40', unit: 'primera luz',
+    body: 'Dormitorios al fondo, la cocina mirando la mañana, un espacio quieto en cada casa. La planta se dibuja alrededor de un día real.',
+    img: 'method-rhythm', alt: 'Dormitorio con luz de mañana entrando por una ventana abierta al jardín',
+  },
+];
+---
+<section class="sec method" id="metodo" data-switch>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label"><span class="dot"></span> 04 / 11 · Método</span>
+      <span class="label">Cuatro decisiones</span>
+    </div>
+
+    <div class="method__head grid mt-6">
+      <h2 class="h-xl c1-8 lines">
+        <span class="ln"><span>Una casa es</span></span>
+        <span class="ln"><span>cuatro decisiones</span></span>
+        <span class="ln"><span>y muchos cálculos.</span></span>
+      </h2>
+    </div>
+
+    <div class="method__body grid mt-7">
+      <div class="method__list c1-7">
+        {steps.map((s, i) => (
+          <article class="mstep" data-switch-item data-i={i} tabindex="0" aria-describedby={`mstep-${i}`}>
+            <span class="label mstep__n">{s.n}</span>
+            <div class="mstep__main">
+              <h3 class="h-l mstep__title">{s.title}</h3>
+              <p class="body mstep__p" id={`mstep-${i}`}>{s.body}</p>
+            </div>
+            <div class="mstep__val">
+              <span class="mono mstep__v">{s.val}</span>
+              <span class="label mstep__u">{s.unit}</span>
+            </div>
+            <div class="mstep__media media" aria-hidden="true">
+              <Picture name={s.img} alt="" sizes="(max-width:900px) 100vw, 26vw" widths={[640,960]} />
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="method__stage c8-13">
+        <div class="method__frame">
+          {steps.map((s, i) => (
+            <figure class="method__img" data-switch-panel data-i={i}>
+              <Picture name={s.img} alt={s.alt} sizes="(max-width:900px) 100vw, 42vw" widths={[640,960,1400]} />
+            </figure>
+          ))}
+          <span class="method__idx"><span data-switch-idx>01</span> / 04</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .method__list{border-top:1px solid var(--rule)}
+  .mstep{
+    position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 148px;
+    gap:clamp(.8rem,1.6vw,1.6rem);align-items:start;
+    padding-block:clamp(1.2rem,2vw,1.9rem);border-bottom:1px solid var(--rule);
+    cursor:default;outline:none;
+  }
+  .mstep__n{padding-top:.55rem;color:var(--stone);transition:color .4s}
+  .mstep__title{transition:opacity .5s var(--ease),transform .6s var(--ease);color:var(--stone)}
+  .mstep__p{max-width:48ch;margin-top:.55rem;color:var(--stone);opacity:.9;
+    max-height:0;overflow:hidden;opacity:0;transition:max-height .7s var(--ease),opacity .5s var(--ease),margin .5s}
+  .mstep__val{text-align:right;display:flex;flex-direction:column;gap:.15rem;padding-top:.5rem}
+  .mstep__v{font-family:var(--serif);font-size:clamp(20px,1.9vw,28px);letter-spacing:-.02em;color:var(--stone);transition:color .4s}
+  .mstep__u{font-size:9px}
+  .mstep__media{display:none}
+  .mstep__media :global(picture){display:block;width:100%;height:100%}
+  .mstep__media :global(img){width:100%;height:100%;object-fit:cover}
+  .mstep.is-on .mstep__title{color:var(--carbon);transform:translateX(6px)}
+  .mstep.is-on .mstep__p{max-height:14rem;opacity:1}
+  .mstep.is-on .mstep__n{color:var(--terracotta)}
+  .mstep.is-on .mstep__v{color:var(--carbon)}
+  .mstep::after{
+    content:'';position:absolute;left:0;bottom:-1px;height:1px;width:100%;
+    background:var(--terracotta);transform:scaleX(0);transform-origin:left;
+    transition:transform .8s var(--ease);
+  }
+  .mstep.is-on::after{transform:scaleX(1)}
+
+  .method__stage{position:relative;min-width:0;align-self:start}
+  .method__frame{
+    position:sticky;top:calc(var(--hdr) + 3rem);
+    aspect-ratio:4/5;overflow:hidden;background:rgba(29,26,22,.06);
+    width:100%;
+  }
+  .method__img{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease);margin:0}
+  .method__img :global(picture){display:block;width:100%;height:100%}
+  .method__img :global(img){display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s var(--ease)}
+  .method__img.is-on{opacity:1}
+  .method__img.is-on :global(img){transform:scale(1)}
+  .method__idx{
+    position:absolute;left:1rem;bottom:1rem;z-index:2;color:var(--paper);
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    mix-blend-mode:difference;
+  }
+  @media (max-width:900px){
+    .mstep{grid-template-columns:32px minmax(0,1fr);gap:.8rem}
+    .mstep__val{grid-column:2;text-align:left;flex-direction:row;align-items:baseline;gap:.4rem;padding-top:.2rem}
+    .mstep__media{display:block;grid-column:1/-1;margin-top:.9rem;aspect-ratio:16/10}
+    .mstep__media :global(picture){display:block;width:100%;height:100%}
+    .mstep__media :global(img){width:100%;height:100%;object-fit:cover}
+    .method__stage{display:none}
+    .mstep__p{max-height:none;opacity:1;margin-top:.5rem}
+  }
+</style>

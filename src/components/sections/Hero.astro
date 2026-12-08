@@ -1,0 +1,109 @@
+---
+import Picture from '../Picture.astro';
+---
+<section class="hero" data-hero aria-label="Portada">
+  <div class="hero__media">
+    <Picture name="hero" alt="Casa de concreto y travertino entre vegetación tropical en Panamá, al atardecer" class="hero__img" priority sizes="100vw" widths={[640,960,1400]} objectPos="center 55%" />
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="wrap hero__in">
+    <div class="hero__top">
+      <span class="label dk" data-hero-item>Normal Architect · Panamá</span>
+      <span class="label dk hero__top-r" data-hero-item>Est. 2015 — 8°59′N 79°31′W</span>
+    </div>
+
+    <div class="hero__mid">
+      <h1 class="display lines">
+        <span class="ln"><span>La arquitectura</span></span>
+        <span class="ln"><span>debería ser</span></span>
+        <span class="ln"><span><em>normal.</em></span></span>
+      </h1>
+      <div class="hero__aside" data-hero-item>
+        <p class="body" style="max-width:30ch">
+          Diseño estructural, permisos y supervisión. Simple, verificable,
+          hecho para durar décadas.
+        </p>
+        <div class="hero__ctas">
+          <a href="#obra" class="btn" data-cursor="Ver">Ver la obra <span aria-hidden="true">→</span></a>
+          <a href="#contacto" class="hero__link link-arrow label up">
+            Iniciar proyecto <span class="ar" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__bot" data-hero-item>
+      <div class="hero__facts">
+        <span class="label dk"><span class="hero__n">±5</span> mm tolerancia estructural</span>
+        <span class="label dk"><span class="hero__n">0</span> días de desviación</span>
+        <span class="label dk"><span class="hero__n">100</span>% permisos gestionados</span>
+      </div>
+      <div class="hero__scroll" aria-hidden="true">
+        <span class="label dk">Scroll</span>
+        <span class="hero__line"><i></i></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero{
+    position:relative;height:100svh;min-height:640px;max-height:1200px;
+    overflow:hidden;background:var(--carbon);color:var(--sand);
+    display:flex;align-items:stretch;
+  }
+  .hero__media{position:absolute;inset:-1px;overflow:hidden}
+  .hero__media :global(picture){display:block;width:100%;height:100%}
+  .hero__media :global(img){
+    width:100%;height:100%;object-fit:cover;object-position:center 55%;
+    will-change:transform;
+  }
+  .hero__shade{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(to bottom,rgba(20,17,14,.58) 0%,rgba(20,17,14,.12) 26%,rgba(20,17,14,.04) 46%,rgba(20,17,14,.8) 100%),
+      linear-gradient(to right,rgba(20,17,14,.42) 0%,rgba(20,17,14,0) 55%);
+  }
+  .hero__in{
+    position:relative;z-index:2;display:flex;flex-direction:column;
+    justify-content:space-between;padding-top:calc(var(--hdr) + 1.4rem);
+    padding-bottom:clamp(22px,3.2vw,44px);width:100%;
+  }
+  .hero__top{display:flex;justify-content:space-between;gap:1rem}
+  .hero__top span{opacity:0}
+  .hero__mid{
+    display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem;
+    align-items:end;padding-block:clamp(24px,5vh,60px);
+  }
+  .hero h1{max-width:16ch}
+  .hero h1 em{font-style:italic;color:var(--terracotta)}
+  .hero__aside{
+    display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;
+    gap:1.6rem 2.4rem;opacity:0;transform:translateY(14px);
+  }
+  .hero__aside p{color:rgba(240,234,224,.82)}
+  .hero__ctas{display:flex;align-items:center;gap:1.8rem;flex-wrap:wrap}
+  .hero__link{color:var(--sand)}
+  .btn{background:var(--sand);color:var(--carbon)}
+  .btn::before{background:var(--terracotta)}
+  .hero__bot{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;opacity:0}
+  .hero__facts{display:flex;flex-wrap:wrap;gap:.7rem 2.2rem}
+  .hero__facts .label{display:flex;align-items:baseline;gap:.4rem}
+  .hero__n{font-family:var(--serif);font-size:19px;letter-spacing:0;color:var(--sand)}
+  .hero__scroll{display:flex;flex-direction:column;align-items:center;gap:.6rem}
+  .hero__line{display:block;width:1px;height:54px;background:rgba(240,234,224,.28);position:relative;overflow:hidden}
+  .hero__line i{position:absolute;top:0;left:0;width:100%;height:38%;background:var(--terracotta);animation:slide 2.6s var(--ease) infinite}
+  @keyframes slide{0%{transform:translateY(-110%)}55%,100%{transform:translateY(280%)}}
+  @media (min-width:960px){
+    .hero__mid{grid-template-columns:minmax(0,1.55fr) minmax(0,.8fr);gap:clamp(2rem,5vw,6rem)}
+    .hero__aside{flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-bottom:.6rem}
+  }
+  @media (max-width:760px){
+    .hero{height:100svh;min-height:560px}
+    .hero h1{font-size:clamp(42px,11.6vw,64px)}
+    .hero__scroll{display:none}
+    .hero__facts{gap:.5rem 1.2rem}
+    .hero__facts .label{font-size:9px}
+  }
+</style>
