@@ -3,6 +3,9 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+/* mobile: showing/hiding the URL bar fires resize mid-gesture; without this,
+   ScrollTrigger re-measures and the scrubbed hero visibly hitches */
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
@@ -338,14 +341,16 @@ function hero() {
   const inner = $('.hero__in', h);
   if (media) {
     gsap.to(media, {
-      yPercent: 24, scale: 1.12, ease: 'none',
-      scrollTrigger: { trigger: h, start: 'top top', end: 'bottom top', scrub: true },
+      yPercent: 24, scale: 1.12, ease: 'none', force3D: true,
+      /* scrub with a short catch-up: native touch scroll reports positions
+         unevenly, and a raw scrub shows each step as a jump */
+      scrollTrigger: { trigger: h, start: 'top top', end: 'bottom top', scrub: 0.6 },
     });
   }
   if (inner) {
     gsap.to(inner, {
-      opacity: 0, y: -40, ease: 'none',
-      scrollTrigger: { trigger: h, start: 'top top', end: '60% top', scrub: true },
+      opacity: 0, y: -40, ease: 'none', force3D: true,
+      scrollTrigger: { trigger: h, start: 'top top', end: '60% top', scrub: 0.6 },
     });
   }
 }
